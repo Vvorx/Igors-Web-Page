@@ -14,13 +14,6 @@ const initialSeconds = Math.floor((initialDifference / 1000) % 60);
   <header>
     <h1>Igor's Web Page</h1>
 
-  <div class="timer">
-    <span id="days">{initialDays}</span> days,
-    <span id="hours">{String(initialHours).padStart(2, "0")}</span> hours,
-    <span id="minutes">{String(initialMinutes).padStart(2, "0")}</span> minutes,
-    <span id="seconds">{String(initialSeconds).padStart(2, "0")}</span> seconds
-  </div>
-
     <hr>
 
   </header>
@@ -85,26 +78,3 @@ const initialSeconds = Math.floor((initialDifference / 1000) % 60);
     }
     
 </style>
-
-
-<script>
-  const targetDate = new Date("2028-01-01T00:00:00").getTime();
-
-  function updateCountdown() {
-    const now = Date.now();
-    const difference = Math.max(targetDate - now, 0);
-
-    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((difference / (1000 * 60 * 60)) % 24);
-    const minutes = Math.floor((difference / (1000 * 60)) % 60);
-    const seconds = Math.floor((difference / 1000) % 60);
-
-    document.getElementById("days")!.textContent = String(days);
-    document.getElementById("hours")!.textContent = String(hours).padStart(2, "0");
-    document.getElementById("minutes")!.textContent = String(minutes).padStart(2, "0");
-    document.getElementById("seconds")!.textContent = String(seconds).padStart(2, "0");
-  }
-
-  updateCountdown();
-  const countdownInterval = window.setInterval(updateCountdown, 1000);
-</script>
